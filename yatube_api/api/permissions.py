@@ -2,10 +2,9 @@ from rest_framework import permissions
 
 
 class IsAuthorOrReadOnly(permissions.BasePermission):
-    """
-    Разрешает изменение и удаление только автору объекта.
-    Остальным аутентифицированным пользователям доступно только чтение.
-    """
+
+    def has_permission(self, request, view):
+        return request.user.is_authenticated
 
     def has_object_permission(self, request, view, obj):
         if request.method in permissions.SAFE_METHODS:
